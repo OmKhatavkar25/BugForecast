@@ -209,7 +209,15 @@ describe('historical analysis, persistence and replay reveal', () => {
     expect(file.activity.monthly).toHaveLength(12);
     expect((await request(app).get(`/api/analyses/${new mongoose.Types.ObjectId()}/files/${fileId}`)).status).toBe(404);
 
-    // 8. treemap, graph, drift, report
+    // 8. summary, treemap, graph, drift, report
+    const summaryRes = await request(app).get(`/api/analyses/${analysisId}/summary`);
+    expect(summaryRes.status).toBe(200);
+    expect(summaryRes.body.counts).toEqual({ high: detail.analysis.summary.high, medium: detail.analysis.summary.medium, low: detail.analysis.summary.low });
+    expect(summaryRes.body.totalFiles).toBe(4);
+    expect(summaryRes.body.topFiles).toHaveLength(4); // fixture has fewer than 5 files
+    expect(summaryRes.body.topFiles.map((f: any) => f.rank)).toEqual([1, 2, 3, 4]);
+    expect((await request(app).get(`/api/analyses/${new mongoose.Types.ObjectId()}/summary`)).status).toBe(404);
+    expect((await request(app).get('/api/analyses/not-an-id/summary')).status).toBe(400);
     expect((await request(app).get(`/api/analyses/${analysisId}/treemap`)).body.items).toHaveLength(4);
     const graph = (await request(app).get(`/api/analyses/${analysisId}/graph?minWeight=0.1`)).body;
     expect(graph.nodes).toHaveLength(4);

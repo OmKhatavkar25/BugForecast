@@ -15,6 +15,8 @@ export function validateRepositoryUrl(input: string): string | null {
   if (u.hostname.toLowerCase() !== 'github.com') return 'Only github.com repositories are supported.';
   if (u.username || u.password) return 'URLs containing credentials are not accepted.';
   if (u.search || u.hash) return 'Remove the query string or fragment from the URL.';
+  if (u.port) return 'Do not include a port number.';
+  if (/\/\//.test(u.pathname.replace(/^\/+$/, ''))) return 'Remove the doubled slash from the URL.';
   const parts = u.pathname.split('/').filter(Boolean);
   if (parts.length !== 2) return 'Use the repository root: https://github.com/<owner>/<repository>.';
   if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(parts[0]) || !/^[A-Za-z0-9._-]{1,100}$/.test(parts[1].replace(/\.git$/i, ''))) {

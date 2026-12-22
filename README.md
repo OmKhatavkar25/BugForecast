@@ -184,7 +184,7 @@ Results from the last local run (2026-12-21); no CI is configured:
 | Suite | Result |
 |---|---|
 | Server — Vitest + Supertest against real MongoDB | 146 passed |
-| Client — Vitest + React Testing Library | 46 passed |
+| Client — Vitest + React Testing Library | 56 passed |
 | ML — Pytest | 11 passed |
 
 ```bash
@@ -197,8 +197,13 @@ What is covered and what is not (no browser-automation suite) is listed in [docs
 
 ## 14. Code0 development experience
 
-[docs/code0-experience.md](docs/code0-experience.md) is an **unfilled template**. It records no Code0 usage. It has to be
-completed by the author from their own sessions.
+Two Code0 sessions are documented in [docs/code0-experience.md](docs/code0-experience.md), each with what was asked, what
+Code0 produced, how it was independently checked, and the outcome:
+
+| # | Activity | How Code0 helped | Independent verification | Outcome |
+|---|---|---|---|---|
+| 1 | **Application understanding** — job queue (`server/src/jobs/queue.ts`) | Read `queue.ts` and `Job.ts` and explained atomic claiming, heartbeats, bounded retries and crash recovery | Checked each claim against the code and the existing concurrent-claim, retry and restart-recovery tests | Accurate on all behaviour; two small imprecisions (stale threshold is 2 min, "single worker" not enforced) |
+| 2 | **Component development** — "Copy path" button on the file page | Created `CopyPathButton` (Clipboard API + fallback, "Copied!" state) and wired it in | `tsc`, client tests, production build | Component worked, but the session ended leaving dead state that broke `tsc`/build; fixed and tests added afterwards |
 
 ## 15. Known limitations
 
