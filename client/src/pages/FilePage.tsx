@@ -5,6 +5,7 @@ import type { CommitView } from '../types/api';
 import { fmtDate, num } from '../utils/format';
 import { ActivityChart, ExplanationChart } from '../components/Charts';
 import { ErrorBanner, InfoBanner, RiskBadge, Section, Spinner, StatCard } from '../components/ui';
+import { CopyPathButton } from '../components/ui/CopyPathButton';
 
 function CommitList({ commits, empty }: { commits: CommitView[]; empty: string }) {
   if (commits.length === 0) return <p className="text-sm text-slate-500">{empty}</p>;
@@ -37,7 +38,10 @@ export default function FilePage() {
     <div className="space-y-5">
       <Link to={`/analyses/${id}`} className="text-sm text-indigo-700 hover:underline">← Back to analysis</Link>
       <div>
-        <h1 className="break-all font-mono text-xl font-semibold">{file.filePath}</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="break-all font-mono text-xl font-semibold">{file.filePath}</h1>
+          <CopyPathButton path={file.filePath} />
+        </div>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <RiskBadge level={file.riskLevel} />
           <span className="text-sm text-slate-600">Rank {file.rank} of {totalFiles} · baseline (commits in last 90d) rank {file.baselineRank}</span>

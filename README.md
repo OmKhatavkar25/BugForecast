@@ -184,7 +184,7 @@ Results from the last local run (2026-12-21); no CI is configured:
 | Suite | Result |
 |---|---|
 | Server — Vitest + Supertest against real MongoDB | 146 passed |
-| Client — Vitest + React Testing Library | 44 passed |
+| Client — Vitest + React Testing Library | 46 passed |
 | ML — Pytest | 11 passed |
 
 ```bash

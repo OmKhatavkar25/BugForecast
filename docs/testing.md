@@ -6,7 +6,7 @@ below are what those runs reported. They are not a claim about any other environ
 | Suite | Command | Result |
 |---|---|---|
 | Server (Vitest + Supertest, real MongoDB) | `cd server && npm test` | 4 files, **146 passed** |
-| Client (Vitest + React Testing Library) | `cd client && npm test` | 5 files, **44 passed** |
+| Client (Vitest + React Testing Library) | `cd client && npm test` | 6 files, **46 passed** |
 | ML (Pytest) | `ml\.venv\Scripts\python -m pytest ml/tests -q` | **11 passed** |
 | Type checks | `npm run typecheck` (server and client) | clean |
 | Production builds | `npm run build` (server `tsc`, client `vite build`) | succeed |
