@@ -1,0 +1,298 @@
+{
+  "model_version": "1.0.0",
+  "generated_at": "2026-12-21T19:00:32+00:00",
+  "feature_schema_version": "1.0.0",
+  "prediction_horizon_days": 90,
+  "metric_definitions": {
+    "recall_at_20": "bug-fixed files in the top 20% / all bug-fixed files, ranked WITHIN each snapshot, budget = ceil(0.2 * files), ties broken by file path",
+    "aggregation": "macro = mean over snapshots with at least one positive; micro = pooled counts. Snapshots without positives are reported separately."
+  },
+  "partitions": {
+    "train_rows": 2967,
+    "validation_rows": 1742,
+    "test_rows": 2734,
+    "cross_project_rows": 1112,
+    "validation_start": "2022-05-06",
+    "test_start": "2024-09-03",
+    "training_cutoff": "2022-03-29",
+    "purged_rows": {
+      "train": 178,
+      "validation": 219
+    },
+    "holdout_repository": "yargs/yargs"
+  },
+  "validation": {
+    "baseline_commits_last_90d": {
+      "k_fraction": 0.2,
+      "snapshots": 51,
+      "snapshots_with_positives": 31,
+      "snapshots_without_positives": 20,
+      "recall_at_20_macro": 0.4812861869313482,
+      "precision_at_20_macro": 0.40167635969343746,
+      "f1_at_20_macro": 0.3821420944535895,
+      "recall_at_20_micro": 0.4739583333333333,
+      "precision_at_20_micro": 0.34600760456273766,
+      "f1_at_20_micro": 0.39999999999999997,
+      "roc_auc": 0.7277066532258064,
+      "pr_auc_average_precision": 0.3470445370483407,
+      "base_rate": 0.11021814006888633,
+      "rows": 1742,
+      "positives": 192
+    },
+    "logistic_regression": {
+      "selected_C": 0.1,
+      "k_fraction": 0.2,
+      "snapshots": 51,
+      "snapshots_with_positives": 31,
+      "snapshots_without_positives": 20,
+      "recall_at_20_macro": 0.6138230944682557,
+      "precision_at_20_macro": 0.4765506789225954,
+      "f1_at_20_macro": 0.47117216344470914,
+      "recall_at_20_micro": 0.5677083333333334,
+      "precision_at_20_micro": 0.4144486692015209,
+      "f1_at_20_micro": 0.47912087912087914,
+      "roc_auc": 0.7781938844086022,
+      "pr_auc_average_precision": 0.43502748820963555,
+      "base_rate": 0.11021814006888633,
+      "rows": 1742,
+      "positives": 192,
+      "grid": {
+        "0.01": {
+          "k_fraction": 0.2,
+          "snapshots": 51,
+          "snapshots_with_positives": 31,
+          "snapshots_without_positives": 20,
+          "recall_at_20_macro": 0.5981420908840261,
+          "precision_at_20_macro": 0.46579799075055234,
+          "f1_at_20_macro": 0.45934420645546187,
+          "recall_at_20_micro": 0.5625,
+          "precision_at_20_micro": 0.41064638783269963,
+          "f1_at_20_micro": 0.47472527472527476,
+          "roc_auc": 0.7812449596774194,
+          "pr_auc_average_precision": 0.4330242155413761,
+          "base_rate": 0.11021814006888633,
+          "rows": 1742,
+          "positives": 192
+        },
+        "0.1": {
+          "k_fraction": 0.2,
+          "snapshots": 51,
+          "snapshots_with_positives": 31,
+          "snapshots_without_positives": 20,
+          "recall_at_20_macro": 0.6138230944682557,
+          "precision_at_20_macro": 0.4765506789225954,
+          "f1_at_20_macro": 0.47117216344470914,
+          "recall_at_20_micro": 0.5677083333333334,
+          "precision_at_20_micro": 0.4144486692015209,
+          "f1_at_20_micro": 0.47912087912087914,
+          "roc_auc": 0.7781938844086022,
+          "pr_auc_average_precision": 0.43502748820963555,
+          "base_rate": 0.11021814006888633,
+          "rows": 1742,
+          "positives": 192
+        },
+        "1.0": {
+          "k_fraction": 0.2,
+          "snapshots": 51,
+          "snapshots_with_positives": 31,
+          "snapshots_without_positives": 20,
+          "recall_at_20_macro": 0.6105972880166427,
+          "precision_at_20_macro": 0.47009906601936957,
+          "f1_at_20_macro": 0.46687108817589196,
+          "recall_at_20_micro": 0.5625,
+          "precision_at_20_micro": 0.41064638783269963,
+          "f1_at_20_micro": 0.47472527472527476,
+          "roc_auc": 0.7766280241935484,
+          "pr_auc_average_precision": 0.43397775800490374,
+          "base_rate": 0.11021814006888633,
+          "rows": 1742,
+          "positives": 192
+        },
+        "10.0": {
+          "k_fraction": 0.2,
+          "snapshots": 51,
+          "snapshots_with_positives": 31,
+          "snapshots_without_positives": 20,
+          "recall_at_20_macro": 0.6105972880166427,
+          "precision_at_20_macro": 0.47009906601936957,
+          "f1_at_20_macro": 0.46687108817589196,
+          "recall_at_20_micro": 0.5625,
+          "precision_at_20_micro": 0.41064638783269963,
+          "f1_at_20_micro": 0.47472527472527476,
+          "roc_auc": 0.7763860887096774,
+          "pr_auc_average_precision": 0.43365900853991846,
+          "base_rate": 0.11021814006888633,
+          "rows": 1742,
+          "positives": 192
+        }
+      }
+    },
+    "random_forest": {
+      "k_fraction": 0.2,
+      "snapshots": 51,
+      "snapshots_with_positives": 31,
+      "snapshots_without_positives": 20,
+      "recall_at_20_macro": 0.5765991177281499,
+      "precision_at_20_macro": 0.4507686652373558,
+      "f1_at_20_macro": 0.44293135124803956,
+      "recall_at_20_micro": 0.5416666666666666,
+      "precision_at_20_micro": 0.39543726235741444,
+      "f1_at_20_micro": 0.45714285714285713,
+      "roc_auc": 0.7819489247311828,
+      "pr_auc_average_precision": 0.4245386051279251,
+      "base_rate": 0.11021814006888633,
+      "rows": 1742,
+      "positives": 192
+    }
+  },
+  "test": {
+    "rows": 2734,
+    "positives": 677,
+    "base_rate": 0.2476,
+    "baseline_commits_last_90d": {
+      "k_fraction": 0.2,
+      "snapshots": 60,
+      "snapshots_with_positives": 46,
+      "snapshots_without_positives": 14,
+      "recall_at_20_macro": 0.4347973650033196,
+      "precision_at_20_macro": 0.4535152187965487,
+      "f1_at_20_macro": 0.3753612907351009,
+      "recall_at_20_micro": 0.37961595273264404,
+      "precision_at_20_micro": 0.4895238095238095,
+      "f1_at_20_micro": 0.42762063227953406,
+      "roc_auc": 0.6917852288076382,
+      "pr_auc_average_precision": 0.42537515397720704,
+      "base_rate": 0.24762253108997806,
+      "rows": 2734,
+      "positives": 677
+    },
+    "logistic_regression": {
+      "k_fraction": 0.2,
+      "snapshots": 60,
+      "snapshots_with_positives": 46,
+      "snapshots_without_positives": 14,
+      "recall_at_20_macro": 0.5468796569697649,
+      "precision_at_20_macro": 0.5328569086497477,
+      "f1_at_20_macro": 0.46083877281853225,
+      "recall_at_20_micro": 0.4121122599704579,
+      "precision_at_20_micro": 0.5314285714285715,
+      "f1_at_20_micro": 0.4642262895174709,
+      "roc_auc": 0.7756800463022472,
+      "pr_auc_average_precision": 0.5623909764315166,
+      "base_rate": 0.24762253108997806,
+      "rows": 2734,
+      "positives": 677
+    },
+    "random_forest": {
+      "k_fraction": 0.2,
+      "snapshots": 60,
+      "snapshots_with_positives": 46,
+      "snapshots_without_positives": 14,
+      "recall_at_20_macro": 0.44527627985414736,
+      "precision_at_20_macro": 0.4619215311542677,
+      "f1_at_20_macro": 0.3890464609892871,
+      "recall_at_20_micro": 0.3707533234859675,
+      "precision_at_20_micro": 0.4780952380952381,
+      "f1_at_20_micro": 0.4176372712146423,
+      "roc_auc": 0.7512500098736958,
+      "pr_auc_average_precision": 0.4965929891694394,
+      "base_rate": 0.24762253108997806,
+      "rows": 2734,
+      "positives": 677
+    },
+    "bootstrap_recall_at_20_macro": {
+      "logistic_regression_minus_baseline": {
+        "mean_difference": 0.11208229196644527,
+        "ci95": [
+          0.018824892920823986,
+          0.2053019710163199
+        ],
+        "snapshots": 46
+      },
+      "random_forest_minus_baseline": {
+        "mean_difference": 0.01047891485082766,
+        "ci95": [
+          -0.08541390010025109,
+          0.10682669049576499
+        ],
+        "snapshots": 46
+      }
+    }
+  },
+  "cross_project": {
+    "repository": "yargs/yargs",
+    "rows": 1112,
+    "positives": 183,
+    "base_rate": 0.1646,
+    "baseline_commits_last_90d": {
+      "k_fraction": 0.2,
+      "snapshots": 56,
+      "snapshots_with_positives": 47,
+      "snapshots_without_positives": 9,
+      "recall_at_20_macro": 0.4946301925025328,
+      "precision_at_20_macro": 0.5982776089159068,
+      "f1_at_20_macro": 0.4974529017082208,
+      "recall_at_20_micro": 0.4918032786885246,
+      "precision_at_20_micro": 0.46875,
+      "f1_at_20_micro": 0.48,
+      "roc_auc": 0.7897880675501597,
+      "pr_auc_average_precision": 0.4714818997758442,
+      "base_rate": 0.164568345323741,
+      "rows": 1112,
+      "positives": 183
+    },
+    "logistic_regression": {
+      "k_fraction": 0.2,
+      "snapshots": 56,
+      "snapshots_with_positives": 47,
+      "snapshots_without_positives": 9,
+      "recall_at_20_macro": 0.5981762917933131,
+      "precision_at_20_macro": 0.6638804457953393,
+      "f1_at_20_macro": 0.5656079145440848,
+      "recall_at_20_micro": 0.5737704918032787,
+      "precision_at_20_micro": 0.546875,
+      "f1_at_20_micro": 0.5599999999999999,
+      "roc_auc": 0.8711170716499909,
+      "pr_auc_average_precision": 0.5863334843137811,
+      "base_rate": 0.164568345323741,
+      "rows": 1112,
+      "positives": 183
+    },
+    "random_forest": {
+      "k_fraction": 0.2,
+      "snapshots": 56,
+      "snapshots_with_positives": 47,
+      "snapshots_without_positives": 9,
+      "recall_at_20_macro": 0.576646403242148,
+      "precision_at_20_macro": 0.6679331306990881,
+      "f1_at_20_macro": 0.5628918362960916,
+      "recall_at_20_micro": 0.5683060109289617,
+      "precision_at_20_micro": 0.5416666666666666,
+      "f1_at_20_micro": 0.5546666666666665,
+      "roc_auc": 0.8742404724511345,
+      "pr_auc_average_precision": 0.598956275919035,
+      "base_rate": 0.164568345323741,
+      "rows": 1112,
+      "positives": 183
+    },
+    "bootstrap_recall_at_20_macro": {
+      "logistic_regression_minus_baseline": {
+        "mean_difference": 0.10354609929078015,
+        "ci95": [
+          0.03794326241134752,
+          0.17802304964539
+        ],
+        "snapshots": 47
+      },
+      "random_forest_minus_baseline": {
+        "mean_difference": 0.082016210739615,
+        "ci95": [
+          0.03154255319148937,
+          0.14488728470111445
+        ],
+        "snapshots": 47
+      }
+    }
+  },
+  "disclaimer": "Labels are commit-message proxies for bug-fix activity. Scores are RELATIVE rankings, not calibrated defect probabilities. Results vary between repositories; if the model does not beat the baseline that is reported as measured."
+}

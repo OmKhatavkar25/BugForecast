@@ -1,0 +1,301 @@
+repository,sha,matched_fix_rule,subject
+expressjs/express,c054581370,1,fix package.json to reflect supported node version
+expressjs/express,2dae6d8285,1,Fixed mounting of non-express servers
+expressjs/express,c12ace81db,1,Fixed Logger content-length
+expressjs/express,7e1b222f90,1,Fixed pages app example
+expressjs/express,9bc091d339,1,Fixed regexp capture keys
+expressjs/express,687c2f08f6,1,Fixed express(1) expansion of public dirs. Closes #348
+expressjs/express,14befd6846,1,More specs fixed
+expressjs/express,5fcf971e28,1,Fixed reload views example
+expressjs/express,c15a949cc3,1,Updated express command
+expressjs/express,925a1dff1e,1,fix: bump qs minimum to ^6.14.2 for CVE-2026-2391 (#7057)
+expressjs/express,9d8223d92e,1,fix: replace deprecated trimRight() with trimEnd() (#7265)
+expressjs/express,cf41a8f254,1,Fix app.use to accept array of middleware without path
+expressjs/express,2c872e650a,1,Fixed css in FF; typo was causing issues
+expressjs/express,f2637c6421,1,Fixed Request#flash() specs
+expressjs/express,8258ce14f4,1,"fix ""trim prefix"" debug message in express:router"
+expressjs/express,07c9cae923,1,Fixed; expose HTTPSServer constructor
+expressjs/express,2cb739da20,1,Fixed Express.pathToRegexp()
+expressjs/express,108e66c24b,1,"Fixed `res.send()` freshness check, respect res.statusCode"
+expressjs/express,62336717bf,1,fix: added a missing semicolon in css styles in examples/auth (#6297)
+expressjs/express,df18edc427,1,"Fixed MockResponse, status code was missing"
+expressjs/express,9028cacfd1,1,Fixed; ignore body on 304. Closes #701
+expressjs/express,b89a597029,1,Restore req.params after invoking Router
+expressjs/express,ababa6ae5b,1,fix issue routing requests among sub routers
+expressjs/express,7f26cfca91,1,Fix handling when route.all is only route
+expressjs/express,7ca59426d2,1,Fixed some cookie specs
+expressjs/express,f06838b258,0,Removed stray p()
+expressjs/express,0b88208022,0,Merge branch 'master' of github.com:visionmedia/express
+expressjs/express,09147a2aab,0,Regenerated docs
+expressjs/express,3b4ce91fa3,0,refactor res.format() with a little ocd
+expressjs/express,f5143a7d63,0,Added test to confirm that configure() callbacks execute in context to the server
+expressjs/express,3afb2ed616,0,Better styling
+expressjs/express,492f70fc4b,0,Merge branch 'docs' into connect
+expressjs/express,85ea5f67f4,0,Merge branch 'master' of github.com:visionmedia/express
+expressjs/express,524b515fdb,0,docs
+expressjs/express,4ce815a3ed,0,Removed annotated docs
+expressjs/express,d08fd64190,0,deps: serve-static@~1.6.2
+expressjs/express,c628fdba91,0,Whitespace
+expressjs/express,53f1ffb4e7,0,ocd
+expressjs/express,1e09b54ad2,0,update fresh
+expressjs/express,cc2513facf,0,res.status(code) test
+expressjs/express,b5d8d58670,0,repo
+expressjs/express,d0bc0ad2ca,0,Added new mvc example
+expressjs/express,6cf6c8b918,0,"Revert ""remove charset from json responses. Closes #1631"""
+expressjs/express,b1a7310263,0,Added support for app.param(fn) to define param logic
+expressjs/express,7807f42376,0,Added POST urlencoded body parsing
+expressjs/express,611911ee7e,0,set() now allows functions
+expressjs/express,fa464aca90,0,Updated jade submodule
+expressjs/express,037d3490ca,0,removed format example
+expressjs/express,94546a3cc5,0,docs: add funding (#6064)
+expressjs/express,fa37e5a35f,0,"Added ""session reap threshold"" setting"
+axios/axios,1728aa1b15,1,fix: short-circuits on any truthy non-boolean in withXSRFToken (#10762)
+axios/axios,186ea062da,1,fix AxiosRequestConfig generic (#5478)
+axios/axios,bed6783452,1,add table of content (preview) (#3050)
+axios/axios,4791514466,1,fix: more header pollutions (#10779)
+axios/axios,821d5e245a,1,Merge pull request #1366 from emilyemorehouse/fix/1070
+axios/axios,938a4fc4a8,1,fix: moderator yml pushed with error (#10887)
+axios/axios,5945e40bb1,1,fix(interceptor): handle the error in the same interceptor (#6269)
+axios/axios,858a790cec,1,fix: remove all caches (#10882)
+axios/axios,a9831131c3,1,Remove HTTP 1223 handling
+axios/axios,28073866a5,1,Fixing issue with post data
+axios/axios,4106dda9ab,1,fix: abort composed signals immediately (#11035)
+axios/axios,2eeb59af4d,1,Fixing Mocha tests by locking follow-redirects version to 1.5.10 (#1993)
+axios/axios,ac5c335b3b,1,fix(types): make parseReviver context.source optional per ES2023 spec (#10837)
+axios/axios,34dbdff846,1,Merge pull request #279 from Deamon87/patch-1
+axios/axios,b4c5d35d28,1,Fixing accept header normalization (#1698)
+axios/axios,04d45f2091,1,Fixing requestHeaders.Authorization (#3287)
+axios/axios,4f79aef81b,1,fix(fetch): enhance fetch API detection; (#6413)
+axios/axios,8966ee7ea6,1,fix(xhr): return original config on errors from XHR adapter (#6515)
+axios/axios,e4107797a7,1,fix(adapters): improved adapters loading logic to have clear error messages; (#5919)
+axios/axios,914bc2605a,1,fix(progress): clamp loaded to total for computable upload/download events (#7458)
+axios/axios,3c2594292a,1,Merge pull request #249 from ctimmerm/ie8-onreadystatechange
+axios/axios,a4230f5581,1,"Revert ""fix: silentJSONParsing=false should throw on invalid JSON (#7253) (#7…"" (#7298)"
+axios/axios,f70731bbdc,1,fix: preserve symbol keys in merged request data (#10812)
+axios/axios,6d0e19343a,1,Fixing bug with custom intances and global defaults
+axios/axios,02c2c4f891,1,fix: normalize repeated base URL slashes (#11038)
+axios/axios,02af86becd,0,docs: fix broken links (#5218)
+axios/axios,341f735297,0,chore(ci): improved logging for the contributors list generator;
+axios/axios,62ad1f2b0b,0,Making validation of invalid character error less strict
+axios/axios,b5b7760373,0,docs: fix CommonJS usage note
+axios/axios,509719387e,0,chore(deps-dev): bump postcss from 8.5.10 to 8.5.23 in /tests/module/esm (#11099)
+axios/axios,6161754326,0,Instances created from axios.create have same API as default axios closes #217
+axios/axios,6aa766e5e9,0,"Adding support for web workers, and react-native closes #70, closes #98"
+axios/axios,5dd7ba78b8,0,chore: upgrade to latest ts (#7522)
+axios/axios,3704d57ed4,0,Removing Promise from axios typings in favor of built-in type declarations
+axios/axios,e757e0e572,0,Make onabort&addEventListener&removeEventListener of GenericAbortSignal interface optional; (#5021)
+axios/axios,a090b05220,0,Merge pull request #136 from nickuraltsev/update-docs
+axios/axios,9af869126b,0,"Add ""API clients"" section to Ecosystem (#7312)"
+axios/axios,b7dfda3e7c,0,chore(sponsor): update sponsor block (#10557)
+axios/axios,5ebb124b05,0,chore(deps-dev): bump elliptic from 6.5.4 to 6.6.0 (#6698)
+axios/axios,9ed4f58982,0,test: migrate progressEventReducer test to vitest (#10741)
+axios/axios,de973f00f3,0,Adding types for progress event callbacks (#4675)
+axios/axios,e49237ce01,0,Removing es6-promise dependency
+axios/axios,5d2af04853,0,chore(deps): bump form-data floor to ^4.0.6 to patch CRLF injection (#11028)
+axios/axios,44f0c5bf73,0,chore: change sponsorship link and add Twicsy advertisement (#10869)
+axios/axios,3d6cafb3f7,0,Update ' sign to ` in proxy spec (#2778)
+axios/axios,7a148cf691,0,docs: point the README AngularJS link at docs.angularjs.org (#11546)
+axios/axios,3211383f3f,0,docs: add Namespace OSS CI sponsor badge (#11399)
+axios/axios,83ae3830e4,0,Correctly add response interceptors to interceptor chain (#4013)
+axios/axios,962f9ab712,0,Update upgrade guide for https proxy setting (#3604)
+axios/axios,1430393402,0,Update README.md (#4207)
+reduxjs/redux,d5bff29dc2,1,Merge pull request #3934 from saintmalik/fix-url-bug
+reduxjs/redux,0de7e5bf8f,1,Fixed the definition of 'Reducer' for TypeScript 2.4. (#2467)
+reduxjs/redux,c95fa61b60,1,Merge pull request #1409 from jontewks/fix-examples-tests
+reduxjs/redux,1e46110fc2,1,Merge pull request #1876 from wouterds/patch-1
+reduxjs/redux,b02ce1f35d,1,Support async action creators. Fixes #1
+reduxjs/redux,2bb29a22d9,1,Documentation for UsageWithReactRouter.md (#1929)
+reduxjs/redux,1e8af643e3,1,Fix intended parameter name
+reduxjs/redux,ab0724d09b,1,Fix(dependencies) Update symbol-observable requirement to 1.0.2 (#1877)
+reduxjs/redux,22a1019e83,1,Fix argument inconsistency in Store.md (#2585)
+reduxjs/redux,aff00c9f06,1,Merge pull request #4511 from reduxjs/feature/build-esm-fixes
+reduxjs/redux,d8926bc303,1,Merge pull request #4519 from EskiMojo14/mw-action-unknown
+reduxjs/redux,6d47bb9029,1,fix: miniKindOf returns 'object' for plain object (#4160)
+reduxjs/redux,6d6fdc94e6,1,Merge pull request #547 from Aweary/docs
+reduxjs/redux,df5ee6b483,1,Merge pull request #1085 from xcatliu/xcatliu-troubleshooting-fix
+reduxjs/redux,20aa126df4,1,Fix for new tsup output
+reduxjs/redux,09969c4511,1,Fix broken protocol in link to Firefox DevTools addon (#4082)
+reduxjs/redux,927a119760,1,Fix broken link (#2702)
+reduxjs/redux,c2a870a3a9,1,Pass state to the callback actions (fully fixes #1)
+reduxjs/redux,a5739d9455,1,Fixed broken link (#3551)
+reduxjs/redux,fca9009455,1,Merge pull request #4663 from aryaemami59/fix-docs
+reduxjs/redux,a5ae323de7,1,Dependency updates and fixes
+reduxjs/redux,fa2d899ae5,1,Merge pull request #4638 from exuanbo/patch-1
+reduxjs/redux,6ad4f3c70e,1,Merge pull request #497 from knowbody/fix-docs-url
+reduxjs/redux,a804207a89,1,Update DesignDecisions.md (#2918)
+reduxjs/redux,b730dcd147,1,Some more fixes related to package upgrades
+reduxjs/redux,df4b1119f8,0,Use component in example for consistency
+reduxjs/redux,f4c908b4e0,0,Add new discussion links to Performance (#2500)
+reduxjs/redux,f26697bde2,0,Fixes typo in Redux FAQ: Immutable Data (#2606)
+reduxjs/redux,17661054d4,0,"Not sure why it ever said state.actions, that wasn't the intention"
+reduxjs/redux,4509938c9a,0,Revamp TypeScript typing with more type safety (#2563)
+reduxjs/redux,76e75e199b,0,Update part-4-store.md
+reduxjs/redux,4ebc2bcfb7,0,grammar check for part-2-app-structure.md (#4427)
+reduxjs/redux,0aa701b180,0,Merge pull request #1028 from troch/patch-1
+reduxjs/redux,8a9ca01f32,0,Merge pull request #4717 from reduxjs/ts5.5
+reduxjs/redux,24d3c102ac,0,Add utils folder
+reduxjs/redux,4071451179,0,Merge pull request #757 from dtinth/patch-1
+reduxjs/redux,3fdb341a7f,0,Update docs (#3493)
+reduxjs/redux,18949fd250,0,Merge pull request #1191 from jmrog/store-unsubscribe-documentation
+reduxjs/redux,bb6233b726,0,Merge pull request #4402 from KelvinQiu802/master
+reduxjs/redux,34cfc8937e,0,Prettier to advanced folder (#2388)
+reduxjs/redux,1170c2c082,0,add todos-with-undo to Examples.md
+reduxjs/redux,9317089329,0,Merge branch 'master' of https://github.com/gaearon/redux
+reduxjs/redux,ac02ebad63,0,Rewrite
+reduxjs/redux,f0ee46bd40,0,Add comment explaining unexpectedKeyCache (#3346)
+reduxjs/redux,14efbe1ccc,0,Update UsingObjectSpreadOperator.md (#3367)
+reduxjs/redux,984eca7b9a,0,replace <a /> with <button /> in reddit example (#2942)
+reduxjs/redux,2c1ea72404,0,Add test:cov to npm scripts
+reduxjs/redux,a6823aa8c4,0,Bump docusaurus version (#3720)
+reduxjs/redux,920e72e992,0,Update combineReducers.js (#2187)
+reduxjs/redux,9bff38dac2,0,Update to React Router 1.0.0-rc1
+colinhacks/zod,f101d8cada,1,Preserve callsites in parse stack traces (#5910)
+colinhacks/zod,a3560aeb6c,1,v3.25.76 (#4838)
+colinhacks/zod,792b3ef0d4,1,Fix superrefine types
+colinhacks/zod,6ec3d04326,1,fix(resolution): keep pnpm's own warnings out of the attw snapshot (#6446)
+colinhacks/zod,b899edfbaf,1,Fix types
+colinhacks/zod,6f0483671e,1,fix(v4): derive JSON Schema constraints by folding checks in the converter (#6554)
+colinhacks/zod,9c540db809,1,fix(v4): re-check the record key after the key schema runs (#6355)
+colinhacks/zod,7a00236683,1,fix(v4): don't let format checks overwrite tighter min/max bounds (#6553)
+colinhacks/zod,0c4fc53239,1,Fix logo size
+colinhacks/zod,dd54618111,1,Fixed required property bug in ZodObject. Introduced RequiredKeys and OptionalKeys.
+colinhacks/zod,00f532f1c5,1,fix(v4): resolve the whole JSON Pointer in a fromJSONSchema $ref (#6761)
+colinhacks/zod,c9e4ed4095,1,Fix string test
+colinhacks/zod,a6b4939070,1,Mark the compile internals @internal instead of hiding them (#6518)
+colinhacks/zod,c9e8ad7f12,1,Fix firstparty tests
+colinhacks/zod,9828837fb9,1,Fix issue #1611 (#1620)
+colinhacks/zod,8e634bd600,1,Fix prettier
+colinhacks/zod,9fc493f86f,1,fix: use oneOf for discriminated unions in JSON Schema (#5453)
+colinhacks/zod,f97e80da91,1,fix(core): prevent infinite recursion for recursive tuples (#5089) (#5094)
+colinhacks/zod,3291c61fe4,1,fix(v4): toJSONSchema - wrong tuple with `null` output when targeting `openapi-3.0` (#5156)
+colinhacks/zod,dc1a40a54a,1,fix(locales): improve french translation (#6120)
+colinhacks/zod,7f0146d052,1,Fix #452
+colinhacks/zod,573fcb75f7,1,fix(errors): use own-property semantics in every error-tree walker (#6213)
+colinhacks/zod,574d480fb4,1,fix(locales): clarify Tajik discriminator value message
+colinhacks/zod,9c6e487fa1,1,Merge pull request #767 from equt/wait-so-description-is-really-missed
+colinhacks/zod,41e286c2a1,1,fix(v4): stop shared nodes from doubling the issue count per level (#6763)
+colinhacks/zod,6c7acbc33d,0,Update sponsors
+colinhacks/zod,c697056642,0,only look in `src` for `bun test` (#3038)
+colinhacks/zod,b878e4ca4c,0,Updated tests
+colinhacks/zod,f985b5b922,0,3.23.7
+colinhacks/zod,1cebf336c5,0,Add blog (#5074)
+colinhacks/zod,f4b7bae346,0,Update pullfrog.yml (#5634)
+colinhacks/zod,cc096fe040,0,3.7.0
+colinhacks/zod,ab4a5db809,0,chore: add triage skill and tooling for issue/PR investigation
+colinhacks/zod,68aca3dc40,0,docs: cover the 4.5 API surface that never made it into the reference
+colinhacks/zod,9d2e76c101,0,Pushed alpha.2
+colinhacks/zod,c7833356a3,0,3.25.50
+colinhacks/zod,f4cd16d62f,0,Merge pull request #745 from mmvsk/master
+colinhacks/zod,e01cd02b2f,0,Support patternProperties for looserecord (#5592)
+colinhacks/zod,f59be093ec,0,clarify datetime ISO 8601 (#2673)
+colinhacks/zod,463c951827,0,Merge branch 'master' of github.com:vriad/zod into dev
+colinhacks/zod,151242a42c,0,Update readme
+colinhacks/zod,e43ed931dc,0,ci: provision Node from .nvmrc instead of latest (#6725)
+colinhacks/zod,74304ce5b5,0,release: stage npm versions instead of publishing them (#6622)
+colinhacks/zod,eb14475c3c,0,Improve docs
+colinhacks/zod,5041dfa352,0,WIP (#4045)
+colinhacks/zod,804e0f5227,0,"perf: seal the CommonJS exports so require(""zod"") stops reading through a getter (#6564)"
+colinhacks/zod,91274c3e15,0,3.25.67
+colinhacks/zod,d8e8653432,0,Update headers
+colinhacks/zod,d71742f460,0,Updated README
+colinhacks/zod,dfae37195b,0,Update Jazz img on v3 docs
+fastify/fastify,329e40f09f,1,fix: error throwing in reply (#6299)
+fastify/fastify,cc134942aa,1,fix: oneOf schema side effect (#2923)
+fastify/fastify,29a77b9a98,1,Docs/fluent schema (#1485)
+fastify/fastify,e1f58aba76,1,fix: respect child logger factory in fastify options (#6349)
+fastify/fastify,b845269ab3,1,Fix hooks count (#920)
+fastify/fastify,6f63ce9324,1,fix: use ContentType to detect `json` and `charset` in reply.send (#6830)
+fastify/fastify,67f25aaa58,1,refactor: change `reply.redirect()` signature (#5483)
+fastify/fastify,7f6d319806,1,fix: clear socket._meta on reply.hijack() when onTimeout is registered (#6810)
+fastify/fastify,8fbc27c328,1,Trust proxy (#1086)
+fastify/fastify,1ce1a910de,1,Fixed error 500 and added test
+fastify/fastify,9e9f61a6bf,1,fix: clamp error statusCode between 400 and 599 with 500 fallback (#7089)
+fastify/fastify,5441280d24,1,fix the logic of convert chunk segement into string (#1172)
+fastify/fastify,9026164f5a,1,fix: ignore duplicate trailer completions (#6714)
+fastify/fastify,0506e7c84d,1,Merge pull request #551 from nwoltman/fix-550
+fastify/fastify,acf39508fc,1,Override address in listen instead of listenPromise (#1102)
+fastify/fastify,4d91458970,1,Fix the default for the modifyCoreObjects option (#1517)
+fastify/fastify,27f7125e7f,1,fix: reply object not marked as sent for stream payloads (#3318)
+fastify/fastify,567609b828,1,fix: check existence (#3324)
+fastify/fastify,7c1bcd176c,1,Fix thrown non-Error values not being treated as errors (#3162)
+fastify/fastify,16c2c3db5c,1,fix: do not freeze request.routeOptions (#6141)
+fastify/fastify,f263283238,1,Merge pull request #516 from fastify/fix-513
+fastify/fastify,744d59c67c,1,fix: requestIdHeader docs (#4916)
+fastify/fastify,01ca8393b9,1,fix: uncatchable throws in writeHead when using async hook (#6881)
+fastify/fastify,b4db20ac96,1,Fix FastifyInstance::ready type definition (#802)
+fastify/fastify,5c1f3935e4,1,fix(types): add logSerializers to RouteShorthandOptions
+fastify/fastify,4fbf470ab0,0,Add fastify-feature-flags plugin to Ecosystem (#1614)
+fastify/fastify,f1cfcadbe2,0,add more checks for schema compiler pool (#2145)
+fastify/fastify,f31dc7da02,0,Bumped v0.30.2.
+fastify/fastify,fd991f8145,0,doc: replace compile-schemas-to-typescript with json-schema-to-typescript (#2300)
+fastify/fastify,4166201889,0,chore: Bump markdownlint-cli2 from 0.18.1 to 0.20.0 (#6436)
+fastify/fastify,8f4d97a090,0,Bumped v3.21.4
+fastify/fastify,3abb3c67a6,0,ci: add dependency-review job (#3884)
+fastify/fastify,a93b887137,0,Bumped v0.34.0
+fastify/fastify,d693f43d89,0,docs: remove deprecated-API notices ahead of v6 cleanup (#6951)
+fastify/fastify,804b8d601d,0,docs: explain favicon route matching pitfall with dynamic routes (#7106)
+fastify/fastify,cc35911c5b,0,chore: Bump fluent-json-schema from 5.0.0 to 6.0.0 (#6101)
+fastify/fastify,2fcbd9d49a,0,fix typo in docs/reference/Server.md (#4163)
+fastify/fastify,ff7eff5eec,0,docs(server): fix contradictory requestIdHeader default (#6872)
+fastify/fastify,3eab07e465,0,chore: Bump the dev-dependencies group with 2 updates (#5569)
+fastify/fastify,3307770465,0,Merge pull request #182 from evanshortiss/ts-typings
+fastify/fastify,c770c49b90,0,build(deps): bump fastify/github-action-merge-dependabot (#2892)
+fastify/fastify,88bf134321,0,chore: add new sponsor (#6813)
+fastify/fastify,2b1f2da9d3,0,Merge pull request #588 from nwoltman/reply-not-found
+fastify/fastify,9efcf1dff6,0,docs(guides): grammar fixes (#3876)
+fastify/fastify,5e06604a96,0,Update Ecosystem.md (#1559)
+fastify/fastify,23a7ea1a4a,0,Merge pull request #187 from StarpTech/feature/options_for_ajv
+fastify/fastify,f1238f65ab,0,rename file to be included in tests (#2804)
+fastify/fastify,5aa86f877f,0,refactor(lib/validation): remove redundant regex quantifier (#5751)
+fastify/fastify,0d71821296,0,docs: Add Hey API to ecosystem (#6280)
+fastify/fastify,ca39a53ebe,0,docs: fix schema (#5695)
+yargs/yargs,395bb67749,1,fix(builder): apply default builder for showHelp/getHelp (#1913)
+yargs/yargs,48575cd50d,1,fix: context variables are now recognized in strict() mode (#796)
+yargs/yargs,3a22cdb539,1,Merge pull request #242 from bcoe/fix-241
+yargs/yargs,7187e80af1,1,Merge pull request #452 from maxrimue/fix-typo
+yargs/yargs,07b3d7630b,1,syntax error and fix $0
+yargs/yargs,c46d7e14ff,1,"fix(my brand!): I agree with @osher lightweight isn't a huge selling point of ours any longer, see #468"
+yargs/yargs,a9ba185760,1,Merge pull request #67 from bcoe/bool-parse-fix
+yargs/yargs,dc326a306b,1,Merge pull request #450 from elas7/completion-fix
+yargs/yargs,8a992f535e,1,fix: errors were not bubbling appropriately from sub-commands to top-level (#802)
+yargs/yargs,224e285dac,1,fix(completion): remove spurious single-quote in zsh loadautofunc detection (#2548)
+yargs/yargs,8764a2620f,1,fix: replace every $1 in demandCommand min/max messages (#2556)
+yargs/yargs,1c331f22c7,1,fix(lang): add missing terms to Russian translation (#2181)
+yargs/yargs,14dbec24fb,1,Fixes issue #22. Arguments are no longer printed to the console when using .config.
+yargs/yargs,204471054f,1,Merge pull request #109 from schnittstabil/fix-count-argument
+yargs/yargs,59a86fb83c,1,fix: conflicts and strip-dashed (#1998)
+yargs/yargs,82c7a4e2ba,1,"use console.log instead of util.print, fix #813"
+yargs/yargs,a4843a9f0e,1,check bug fixed plus a handy string
+yargs/yargs,bb0eb528ce,1,fix: populate correct value on yargs.parsed and stop warning on access (#1412)
+yargs/yargs,2b2f7f5611,1,fix: propagate Dictionary including undefined in value type (#2393)
+yargs/yargs,2136f12da8,1,Re-implemented my fix because apparently my IDE decided to format the whole file.
+yargs/yargs,3bb8771876,1,fix: config and normalise can be disabled with false (#952)
+yargs/yargs,3a44796c84,1,"fix: don't fail if ""fileURLToPath(import.meta.url)"" throws"
+yargs/yargs,80104727d5,1,"fix: implies should not fail when implied key's value is 0, false or empty string (#1985)"
+yargs/yargs,e75319d991,1,fix: re-add options to check callback (#2079)
+yargs/yargs,b6df47a892,1,Merge pull request #75 from bcoe/12-fix
+yargs/yargs,f28c0e62ca,0,"bump for string ""true"" params"
+yargs/yargs,bc84a61a9d,0,build: GitHub Workflows security hardening (#2238)
+yargs/yargs,27eec188da,0,feat: commandDir now works with ESM files (#2461)
+yargs/yargs,fba25734b4,0,"Add ""number"" to nb.json"
+yargs/yargs,1d53ccb664,0,feat: add coerce api (#586)
+yargs/yargs,d1d189c68a,0,0.3.5
+yargs/yargs,6a042156f5,0,update changelog for 3.26.0
+yargs/yargs,66573c82ed,0,feat: split demand() into demandCommand()/demandOption() (#740)
+yargs/yargs,4ea28fbea4,0,chore(main): release 17.3.1 (#2103)
+yargs/yargs,ccb9392360,0,Merge pull request #295 from ReadmeCritic/master
+yargs/yargs,046b93b5d4,0,Added support for JSON config files.
+yargs/yargs,3ffbdc33c8,0,"stub out new showHelp, better checks"
+yargs/yargs,a677ec0a0e,0,"Add .example(cmd, desc) feature."
+yargs/yargs,39af319cb0,0,docs: fix some typos (#1807)
+yargs/yargs,736072e919,0,switch to environment variable only locale detection
+yargs/yargs,95700d6f35,0,"test: add tests for alias behavior, based on conversations today (#1291)"
+yargs/yargs,aa09faf708,0,chore: release 15.0.1 (#1480)
+yargs/yargs,c7dd2dc350,0,Merge branch 'master' of github.com:chevex/yargs
+yargs/yargs,a03a320dbf,0,feat(deps): yargs-parser with 'greedy-array' configuration (#1569)
+yargs/yargs,5e5e5d0d40,0,chore: release 16.0.0 (#1698)
+yargs/yargs,79ec9806d9,0,Removed dependency on wordwrap module.
+yargs/yargs,62a114a90a,0,force build
+yargs/yargs,0f63bfdf7f,0,"whoops, typo in changelog"
+yargs/yargs,0942a1518a,0,chore: use chai 4.x (#1033)
+yargs/yargs,3c6869aae7,0,"feat: Add `.parserConfiguration()` method, deprecating package.json config (#1262)"

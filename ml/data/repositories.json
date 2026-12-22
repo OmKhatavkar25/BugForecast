@@ -1,0 +1,47 @@
+{
+  "_comment": "Candidate training repositories (public, MIT/Apache-style licensed, JavaScript/TypeScript). They are suggestions that were inspected for size, history and label frequency - see dataset_meta.json for measured values. pin_sha fixes each repository at a commit so the dataset is reproducible; null = current HEAD.",
+  "repositories": [
+    {
+      "owner": "expressjs",
+      "name": "express",
+      "domain": "Backend JavaScript",
+      "pin_sha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "role": "train"
+    },
+    {
+      "owner": "axios",
+      "name": "axios",
+      "domain": "HTTP client",
+      "pin_sha": "c044b62edc4eca49a19928a12cd480d706054e9f",
+      "role": "train"
+    },
+    {
+      "owner": "reduxjs",
+      "name": "redux",
+      "domain": "State management",
+      "pin_sha": "82edd722b27385c2a42713d4ce4b30c8cf512b5b",
+      "role": "train"
+    },
+    {
+      "owner": "colinhacks",
+      "name": "zod",
+      "domain": "TypeScript validation",
+      "pin_sha": "a68a1aee7b3b4c189bac19680dd6f0a1ac9e9e9f",
+      "role": "train"
+    },
+    {
+      "owner": "fastify",
+      "name": "fastify",
+      "domain": "Backend framework",
+      "pin_sha": "780cf49b660e916baa11987846d081b24f49f24f",
+      "role": "train"
+    },
+    {
+      "owner": "yargs",
+      "name": "yargs",
+      "domain": "CLI tooling",
+      "pin_sha": "83ab583b0363c9fdc9e1343e593aa137249474cc",
+      "role": "cross_project_holdout"
+    }
+  ]
+}

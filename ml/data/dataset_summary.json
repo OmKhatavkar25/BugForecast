@@ -1,0 +1,68 @@
+{
+  "rows": 8952,
+  "repositories": {
+    "axios/axios": 3114,
+    "colinhacks/zod": 1855,
+    "expressjs/express": 628,
+    "fastify/fastify": 1269,
+    "reduxjs/redux": 974,
+    "yargs/yargs": 1112
+  },
+  "horizon_days": 90,
+  "validation_start": "2022-05-06",
+  "test_start": "2024-09-03",
+  "purged_rows": {
+    "train": 178,
+    "validation": 219
+  },
+  "partitions": {
+    "train": {
+      "rows": 2967,
+      "snapshots": 164,
+      "positives": 515,
+      "positive_rate": 0.1736,
+      "date_range": [
+        "2009-10-01",
+        "2021-12-29"
+      ]
+    },
+    "validation": {
+      "rows": 1742,
+      "snapshots": 51,
+      "positives": 192,
+      "positive_rate": 0.1102,
+      "date_range": [
+        "2022-05-06",
+        "2024-06-04"
+      ]
+    },
+    "test": {
+      "rows": 2734,
+      "snapshots": 60,
+      "positives": 677,
+      "positive_rate": 0.2476,
+      "date_range": [
+        "2024-09-03",
+        "2026-08-13"
+      ]
+    },
+    "cross_project (yargs/yargs)": {
+      "rows": 1112,
+      "snapshots": 56,
+      "positives": 183,
+      "positive_rate": 0.1646,
+      "date_range": [
+        "2015-04-14",
+        "2026-08-07"
+      ]
+    }
+  },
+  "training_cutoff": "2022-03-29",
+  "checks": {
+    "inputs_finite_and_ordered": true,
+    "unique_repository_snapshot_file": true,
+    "labels_binary": true,
+    "training_windows_end_before_validation": true,
+    "positive_and_negative_in_every_partition": true
+  }
+}

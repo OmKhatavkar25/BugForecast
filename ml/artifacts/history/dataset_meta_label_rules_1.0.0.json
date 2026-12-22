@@ -1,0 +1,166 @@
+{
+  "dataset_id": "610d01b8b6c8997f",
+  "created_at": "2026-12-21T18:57:37.975Z",
+  "feature_schema_version": "1.0.0",
+  "labelling_rules_version": "1.0.0",
+  "prediction_horizon_days": 90,
+  "snapshot_sampling": {
+    "step_days": 60,
+    "min_history_days": 120,
+    "min_files_per_snapshot": 5
+  },
+  "feature_names": [
+    "lines_of_code",
+    "file_age_days",
+    "total_commits",
+    "commits_last_30d",
+    "commits_last_90d",
+    "lines_added_90d",
+    "lines_deleted_90d",
+    "code_churn_90d",
+    "unique_authors_90d",
+    "previous_bug_fixes",
+    "days_since_last_change",
+    "change_coupling_count"
+  ],
+  "rows": 8952,
+  "exclusions_total": {
+    "censored_deleted_in_window": 276,
+    "snapshot_too_few_files": 23,
+    "generated": 71,
+    "empty": 11
+  },
+  "repositories": [
+    {
+      "repository": "expressjs/express",
+      "domain": "Backend JavaScript",
+      "role": "train",
+      "head_sha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "default_branch": "master",
+      "first_commit": "2009-06-26T18:56:18.000Z",
+      "last_commit": "2026-11-02T20:15:26.000Z",
+      "first_parent_commits": 3916,
+      "fix_labelled_commits": 365,
+      "fix_commit_rate": 0.0932,
+      "snapshots": 61,
+      "rows": 628,
+      "positives": 138,
+      "positive_rate": 0.2197,
+      "exclusions": {
+        "censored_deleted_in_window": 121,
+        "snapshot_too_few_files": 1
+      },
+      "seconds": 9
+    },
+    {
+      "repository": "axios/axios",
+      "domain": "HTTP client",
+      "role": "train",
+      "head_sha": "c044b62edc4eca49a19928a12cd480d706054e9f",
+      "default_branch": "v1.x",
+      "first_commit": "2014-08-18T22:40:07.000Z",
+      "last_commit": "2026-12-21T16:54:14.000Z",
+      "first_parent_commits": 2000,
+      "fix_labelled_commits": 575,
+      "fix_commit_rate": 0.2875,
+      "snapshots": 68,
+      "rows": 3114,
+      "positives": 464,
+      "positive_rate": 0.149,
+      "exclusions": {
+        "censored_deleted_in_window": 31,
+        "generated": 1
+      },
+      "seconds": 12
+    },
+    {
+      "repository": "reduxjs/redux",
+      "domain": "State management",
+      "role": "train",
+      "head_sha": "82edd722b27385c2a42713d4ce4b30c8cf512b5b",
+      "default_branch": "master",
+      "first_commit": "2015-05-29T23:56:23.000Z",
+      "last_commit": "2026-12-14T23:27:49.000Z",
+      "first_parent_commits": 2269,
+      "fix_labelled_commits": 403,
+      "fix_commit_rate": 0.1776,
+      "snapshots": 67,
+      "rows": 974,
+      "positives": 60,
+      "positive_rate": 0.0616,
+      "exclusions": {
+        "censored_deleted_in_window": 20
+      },
+      "seconds": 16
+    },
+    {
+      "repository": "colinhacks/zod",
+      "domain": "TypeScript validation",
+      "role": "train",
+      "head_sha": "a68a1aee7b3b4c189bac19680dd6f0a1ac9e9e9f",
+      "default_branch": "main",
+      "first_commit": "2020-03-07T21:03:14.000Z",
+      "last_commit": "2026-12-19T21:59:23.000Z",
+      "first_parent_commits": 2352,
+      "fix_labelled_commits": 544,
+      "fix_commit_rate": 0.2313,
+      "snapshots": 38,
+      "rows": 1855,
+      "positives": 459,
+      "positive_rate": 0.2474,
+      "exclusions": {
+        "empty": 11,
+        "censored_deleted_in_window": 76
+      },
+      "seconds": 8
+    },
+    {
+      "repository": "fastify/fastify",
+      "domain": "Backend framework",
+      "role": "train",
+      "head_sha": "780cf49b660e916baa11987846d081b24f49f24f",
+      "default_branch": "main",
+      "first_commit": "2016-09-28T19:10:15.000Z",
+      "last_commit": "2026-12-20T14:21:53.000Z",
+      "first_parent_commits": 3017,
+      "fix_labelled_commits": 547,
+      "fix_commit_rate": 0.1813,
+      "snapshots": 56,
+      "rows": 1269,
+      "positives": 347,
+      "positive_rate": 0.2734,
+      "exclusions": {
+        "snapshot_too_few_files": 1,
+        "censored_deleted_in_window": 14,
+        "generated": 70
+      },
+      "seconds": 9
+    },
+    {
+      "repository": "yargs/yargs",
+      "domain": "CLI tooling",
+      "role": "cross_project_holdout",
+      "head_sha": "83ab583b0363c9fdc9e1343e593aa137249474cc",
+      "default_branch": "main",
+      "first_commit": "2010-09-10T04:59:20.000Z",
+      "last_commit": "2026-12-20T07:45:48.000Z",
+      "first_parent_commits": 1412,
+      "fix_labelled_commits": 322,
+      "fix_commit_rate": 0.228,
+      "snapshots": 56,
+      "rows": 1112,
+      "positives": 185,
+      "positive_rate": 0.1664,
+      "exclusions": {
+        "snapshot_too_few_files": 21,
+        "censored_deleted_in_window": 14
+      },
+      "seconds": 10
+    }
+  ],
+  "notes": [
+    "Labels are a commit-message PROXY for bug-fix activity, not confirmed defects.",
+    "Files deleted inside the label window without a fix are censored and excluded (never labelled negative).",
+    "Every snapshot has a complete subsequent horizon; features use history up to the snapshot commit only."
+  ]
+}

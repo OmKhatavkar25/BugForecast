@@ -1,0 +1,9 @@
+.git
+**/node_modules
+**/dist
+**/.env
+ml/.venv
+ml/data
+ml/artifacts/.cache
+ml/artifacts/history
+docs

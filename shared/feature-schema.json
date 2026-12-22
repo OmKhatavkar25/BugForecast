@@ -1,0 +1,174 @@
+{
+  "name": "bugforecast-feature-schema",
+  "schema_version": "1.0.0",
+  "description": "Single source of truth for the model input vector, labelling rules and sampling settings. Consumed by the Node.js feature extractor / ONNX runtime AND by the Python training scripts. Feature ORDER is part of the contract.",
+  "prediction_horizon_days": 90,
+  "windows": {
+    "short_days": 30,
+    "long_days": 90
+  },
+  "model_input_transform": "log1p",
+  "features": [
+    {
+      "name": "lines_of_code",
+      "label": "File size (LOC)",
+      "type": "int",
+      "description": "Source lines of the file as it existed at the snapshot commit (read from the historical blob)."
+    },
+    {
+      "name": "file_age_days",
+      "label": "File age",
+      "type": "int",
+      "description": "Days between the first recorded change of the file (rename-aware) and the snapshot."
+    },
+    {
+      "name": "total_commits",
+      "label": "Total commits",
+      "type": "int",
+      "description": "First-parent commits affecting the file up to the snapshot."
+    },
+    {
+      "name": "commits_last_30d",
+      "label": "Commits (30d)",
+      "type": "int",
+      "description": "Commits affecting the file in the 30 days before the snapshot."
+    },
+    {
+      "name": "commits_last_90d",
+      "label": "Commits (90d)",
+      "type": "int",
+      "description": "Commits affecting the file in the 90 days before the snapshot."
+    },
+    {
+      "name": "lines_added_90d",
+      "label": "Lines added (90d)",
+      "type": "int",
+      "description": "Lines added in the 90 days before the snapshot."
+    },
+    {
+      "name": "lines_deleted_90d",
+      "label": "Lines deleted (90d)",
+      "type": "int",
+      "description": "Lines deleted in the 90 days before the snapshot."
+    },
+    {
+      "name": "code_churn_90d",
+      "label": "Code churn (90d)",
+      "type": "int",
+      "description": "Lines added plus lines deleted in the 90 days before the snapshot."
+    },
+    {
+      "name": "unique_authors_90d",
+      "label": "Contributors (90d)",
+      "type": "int",
+      "description": "Distinct contributors (hashed e-mail) changing the file in the 90 days before the snapshot."
+    },
+    {
+      "name": "previous_bug_fixes",
+      "label": "Previous fix commits",
+      "type": "int",
+      "description": "Earlier commits touching the file whose message matches the fix-labelling rules."
+    },
+    {
+      "name": "days_since_last_change",
+      "label": "Days since last change",
+      "type": "int",
+      "description": "Days between the most recent modification and the snapshot."
+    },
+    {
+      "name": "change_coupling_count",
+      "label": "Change-coupled files",
+      "type": "int",
+      "description": "Other existing files whose historical Jaccard co-change coupling with this file passes the thresholds below."
+    }
+  ],
+  "coupling": {
+    "max_files_per_commit": 30,
+    "min_co_commits_feature": 3,
+    "min_jaccard_feature": 0.2,
+    "min_co_commits_graph": 2,
+    "max_neighbours_stored": 15
+  },
+  "labelling": {
+    "rules_version": "1.1.0",
+    "description": "Conservative, case-insensitive, word-boundary matching of the commit subject plus the first 400 characters of the body. A match is a PROXY for bug-fix activity, not a confirmed defect.",
+    "include": [
+      "\\bfix(?:e[sd]|ing)?\\b",
+      "\\bbug[\\s-]?fix(?:e[sd])?\\b",
+      "\\bregress(?:ion|ions|ed)?\\b",
+      "\\bcorrect(?:s|ed|ing)?\\s+(?:the\\s+|an?\\s+)?error\\b",
+      "\\bresolv(?:e|es|ed|ing)\\s+(?:the\\s+|an?\\s+)?bug\\b"
+    ],
+    "exclude": [
+      "\\bfix(?:e[sd]|ing)?\\s+(?:a\\s+|an\\s+|the\\s+|some\\s+|minor\\s+|small\\s+)?(?:typo|typos|doc|docs|documentation|formatting|spelling|whitespace|lint|linting|comment|comments|readme|changelog|contributing|badge|link|links|ci|build|tests?|workflow|pipeline|examples?)\\b",
+      "\\b(?:docs?|typos?|readme|ci|lint|style|tests?|examples?)[\\s/_-]+fix(?:es|ed)?\\b",
+      "^\\s*(?:docs?|chore|style|test|ci|build)(?:\\([^)]*\\))?!?:",
+      "^\\s*fix\\((?:docs?|tests?|ci|build|readme|examples?|deps(?:-dev)?)\\)",
+      "\\bfix(?:e[sd]|ing)?\\s+(?:the\\s+|an?\\s+)?(?:[\\w.()-]+\\s+)?examples?\\b"
+    ],
+    "changelog": [
+      "1.0.0: initial conservative rules.",
+      "1.1.0: after a manual audit of 22 matched commits (about half were docs/example/test fixes or merge messages that only mention 'fix' in a branch name): excluded fix(docs|test|ci|build|example), doc-fix style names, doc/docs prefixes and examples. Motivated by commit-message inspection, not by model metrics."
+    ]
+  },
+  "file_filter": {
+    "extensions": [
+      ".js",
+      ".jsx",
+      ".ts",
+      ".tsx",
+      ".mjs",
+      ".cjs"
+    ],
+    "exclude_dir_segments": [
+      "node_modules",
+      "dist",
+      "build",
+      "out",
+      "vendor",
+      "third_party",
+      "coverage",
+      ".git",
+      ".github",
+      "docs",
+      "doc",
+      "examples",
+      "example",
+      "test",
+      "tests",
+      "__tests__",
+      "__mocks__",
+      "fixtures",
+      "benchmark",
+      "benchmarks",
+      "bench",
+      "website",
+      "e2e",
+      ".yarn",
+      "tmp",
+      "temp"
+    ],
+    "exclude_name_patterns": [
+      "\\.min\\.",
+      "\\.d\\.ts$",
+      "\\.(?:test|spec)\\.",
+      "\\.config\\.",
+      "\\.bundle\\.",
+      "\\.generated\\.",
+      "\\.stories\\."
+    ],
+    "max_file_bytes": 400000,
+    "max_avg_line_length": 400
+  },
+  "snapshot_sampling": {
+    "step_days": 60,
+    "min_history_days": 120,
+    "min_files_per_snapshot": 5
+  },
+  "risk": {
+    "top_k_fraction": 0.2,
+    "high_fraction": 0.2,
+    "medium_fraction": 0.3,
+    "score_mapping": "riskScore = round(100 * (n - rank) / (n - 1)); rank 1 => 100, last => 0 (n = 1 => 100). A RELATIVE rank within one analysis, not a calibrated probability."
+  }
+}

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Python
+ml/.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# generated / cache
+ml/artifacts/.cache/
+server/.workspaces/
+coverage/
+.vite/
+
+# local tooling
+.claude/

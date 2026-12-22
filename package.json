@@ -1,0 +1,21 @@
+{
+  "name": "bugforecast",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Explainable predictive software quality intelligence platform",
+  "license": "MIT",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:worker": "npm --prefix server run dev:worker",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test",
+    "test:ml": "node scripts/ml-test.mjs",
+    "test": "npm run test:server && npm run test:client",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down"
+  }
+}
