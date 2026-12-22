@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { readHistory, defaultHistoryLimits } from '../src/services/git/history.service';
-import { parseRepositoryUrl, DEMO_URL } from '../src/services/git/repository.service';
+import { parseRepositoryUrl, DEMO_URL, defaultCloneProvider } from '../src/services/git/repository.service';
 import { runGit, assertSha, sandboxedGitEnv } from '../src/services/git/runGit';
 import { parseGitLog, type RawCommit } from '../src/services/git/parser.service';
 import { listTree, readBlobStats } from '../src/services/git/snapshot.service';
@@ -142,7 +142,6 @@ describe('bundled demo repository', () => {
     const fs = await import('node:fs');
     const os = await import('node:os');
     const path = await import('node:path');
-    const { defaultCloneProvider } = await import('../src/services/git/repository.service');
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bf-demo-'));
     try {
       const dest = path.join(dir, 'repo.git');

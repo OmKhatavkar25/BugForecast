@@ -226,6 +226,18 @@ export function createAnalysisHandlers(getModel: GetModel) {
       });
     },
 
+    /** GET /api/analyses/:id/summary - counts per risk level and the 5 highest-ranked files */
+    async summary(req: Request, res: Response) {
+      const analysis = await requireCompleted(req.params.id);
+      const top = await FilePrediction.find({ analysisId: analysis._id }, { filePath: 1, riskScore: 1, riskLevel: 1, rank: 1 }).sort({ rank: 1 }).limit(5).lean();
+      res.json({
+        analysisId: String(analysis._id),
+        totalFiles: analysis.totalFiles,
+        counts: { high: analysis.summary?.high ?? 0, medium: analysis.summary?.medium ?? 0, low: analysis.summary?.low ?? 0 },
+        topFiles: top.map((f) => ({ id: String(f._id), path: f.filePath, rank: f.rank, riskScore: f.riskScore, riskLevel: f.riskLevel })),
+      });
+    },
+
     /** GET /api/analyses/:id/treemap */
     async treemap(req: Request, res: Response) {
       const analysis = await requireCompleted(req.params.id);

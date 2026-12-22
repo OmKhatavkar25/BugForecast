@@ -25,5 +25,23 @@ describe('CopyPathButton', () => {
     render(<CopyPathButton path="a/b.js" />);
     await userEvent.click(screen.getByRole('button', { name: /copy file path/i }));
     await waitFor(() => expect(exec).toHaveBeenCalledWith('copy'));
+    expect(await screen.findByText('Copied!')).toBeInTheDocument(); // fallback also confirms
+  });
+
+  it('announces failure when both copy methods fail', async () => {
+    setClipboard(vi.fn().mockRejectedValue(new Error('denied')));
+    (document as unknown as { execCommand: () => boolean }).execCommand = () => false;
+    render(<CopyPathButton path="a/b.js" />);
+    await userEvent.click(screen.getByRole('button', { name: /copy file path/i }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Could not copy the file path');
+    expect(screen.queryByText('Copied!')).not.toBeInTheDocument();
+  });
+
+  it('announces success to assistive technology and does not warn when unmounted early', async () => {
+    setClipboard(vi.fn().mockResolvedValue(undefined));
+    const { unmount } = render(<CopyPathButton path="a/b.js" />);
+    await userEvent.click(screen.getByRole('button', { name: /copy file path/i }));
+    expect(await screen.findByRole('status')).toHaveTextContent('File path copied to clipboard');
+    unmount(); // pending reset timer must be cleared
   });
 });

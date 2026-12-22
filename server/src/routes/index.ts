@@ -23,6 +23,7 @@ export function createApiRouter(getModel: () => Promise<ModelRuntime>): Router {
   r.get('/analyses/:id', analyses.get);
   r.get('/analyses/:id/files', analyses.files);
   r.get('/analyses/:id/files/:fileId', analyses.file);
+  r.get('/analyses/:id/summary', analyses.summary);
   r.get('/analyses/:id/treemap', analyses.treemap);
   r.get('/analyses/:id/graph', analyses.graph);
   r.get('/analyses/:id/drift', analyses.drift);

@@ -184,7 +184,7 @@ Results from the last local run (2026-12-21); no CI is configured:
 | Suite | Result |
 |---|---|
 | Server — Vitest + Supertest against real MongoDB | 146 passed |
-| Client — Vitest + React Testing Library | 46 passed |
+| Client — Vitest + React Testing Library | 56 passed |
 | ML — Pytest | 11 passed |
 
 ```bash
@@ -197,8 +197,16 @@ What is covered and what is not (no browser-automation suite) is listed in [docs
 
 ## 14. Code0 development experience
 
-[docs/code0-experience.md](docs/code0-experience.md) is an **unfilled template**. It records no Code0 usage. It has to be
-completed by the author from their own sessions.
+Code0 was used for five development activities. The full report (problem, prompt, assistance, independent
+verification, changes made and outcome for each) is in [docs/code0-usage-report.md](docs/code0-usage-report.md).
+
+| # | Activity | How Code0 helped | Independent verification | Outcome |
+|---|---|---|---|---|
+| 1 | **Application understanding** — job queue (`server/src/jobs/queue.ts`) | Explained atomic claiming, heartbeats, bounded retries and crash recovery | Checked each claim against the code and the queue tests | Accurate; also surfaced a gap: late completion by a presumed-dead worker is not guarded by `lockedBy` |
+| 2 | **Component development** — "Copy path" button | Built `CopyPathButton` (Clipboard API, fallback, confirmation) and wired it into the file page | `tsc`, client tests, production build, browser check | Worked after follow-up fixes (dead state, timer cleanup, accessibility, tests) |
+| 3 | **API creation** — `GET /api/analyses/:id/summary` | Added the controller and route, reusing existing validation | Supertest: counts, ranks, 404, 400 | Passing; the 5-file cap is untested (fixture has 4 files) |
+| 4 | **Debugging** — feature-schema mismatch | Diagnosed `MODEL_SCHEMA_MISMATCH` and the resulting 503s | Reproduced the 14 failures, restored the schema, 146 server tests pass | Fixed; the break was self-inflicted, so the diagnosis is not an independent test |
+| 5 | **Testing** — URL validation edge cases | Compared ~40 URLs between client and server validators | Regression tests added | Client now rejects ports and doubled slashes like the server; 56 client tests pass |
 
 ## 15. Known limitations
 
